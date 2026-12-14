@@ -6,7 +6,7 @@ Semantic Versioning.
 
 ## [Unreleased]
 ### Fixed
-- Inbound calls could not be answered in Element: the SIP leg joined a different LiveKit room than the user. The room is now hashed from the stable slot `m.call#room`, as lk-jwt-service 0.10.0 and later do. **Upgrading:** this needs lk-jwt-service 0.10.0 or newer; with 0.9.x, whose rooms use `m.call#ROOM`, calls stop working.
+- Inbound calls could not be answered in Element: the SIP leg joined another LiveKit room than the user. The room is now hashed from the stable slot `m.call#room`, like lk-jwt-service 0.10.0+. **Upgrading:** needs lk-jwt-service 0.10.0 or newer; 0.9.x hashes `m.call#ROOM`.
 
 ## [0.3.0] - 2026-10-23
 ### Added
