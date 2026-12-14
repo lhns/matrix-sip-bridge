@@ -48,6 +48,22 @@ func TestLiveKitIdentity(t *testing.T) {
 	}
 }
 
+// A real call: lk-jwt-service 0.10.0 put the Element user in "OlbwUP5...", the
+// hash of the stable slot. The unstable "m.call#ROOM" gives "xcQUZBk6..." and
+// the SIP leg then joined a room nobody else was in.
+func TestLiveKitRoomNameMatchesLkJwtService(t *testing.T) {
+	const room = "!_GZCdlsvkuyWIadO1esfq_kzQq4LOadshW_ineynNKQ"
+	const want = "OlbwUP5ACWmoxjRod4M5rRCbjcNsdnRBSMgGQlzhTX8"
+	for _, slot := range []string{SlotRoom, SlotRoomStable} {
+		if got := LiveKitRoomName(room, slot); got != want {
+			t.Errorf("LiveKitRoomName(%q) = %q, want %q", slot, got, want)
+		}
+	}
+	if got := hashIdentifiers(room, SlotRoom); got == want {
+		t.Errorf("the unstable slot hashes to the stable room %q", got)
+	}
+}
+
 func TestHashFormat(t *testing.T) {
 	got := LiveKitRoomName("!room:example.com", SlotRoom)
 	if strings.Contains(got, "=") {
