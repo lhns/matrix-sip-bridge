@@ -5,6 +5,8 @@ Keep a Changelog, and this project adheres to
 Semantic Versioning.
 
 ## [Unreleased]
+
+## [0.3.1] - 2026-12-14
 ### Fixed
 - Inbound calls could not be answered in Element: the SIP leg joined another LiveKit room than the user. The room is now hashed from the stable slot `m.call#room`, like lk-jwt-service 0.10.0+. **Upgrading:** needs lk-jwt-service 0.10.0 or newer; 0.9.x hashes `m.call#ROOM`.
 
@@ -86,7 +88,8 @@ First tagged release of the Matrix <-> SIP bridge.
 - A space cannot be renamed by a user at the default power level.
 - An inbound SMS cannot tell two DIDs apart on a trunk that does not echo the bridge's Contact; it falls back to that host's default line and says so in the log.
 
-[Unreleased]: https://github.com/lhns/matrix-sip-bridge/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/lhns/matrix-sip-bridge/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/lhns/matrix-sip-bridge/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lhns/matrix-sip-bridge/compare/v0.2.3...v0.3.0
 [0.2.3]: https://github.com/lhns/matrix-sip-bridge/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/lhns/matrix-sip-bridge/compare/v0.2.1...v0.2.2
