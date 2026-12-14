@@ -6,6 +6,10 @@ Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-14
+### Fixed
+- Inbound calls could not be answered in Element: the SIP leg joined another LiveKit room than the user. The room is now hashed from the stable slot `m.call#room`, like lk-jwt-service 0.10.0+. **Upgrading:** needs lk-jwt-service 0.10.0 or newer; 0.9.x hashes `m.call#ROOM`.
+
 ## [0.3.0] - 2026-10-23
 ### Added
 - Durable inbound texts: a text is stored in the bridge's database (table `sip_inbound_message`) before the SIP server is answered 200, then delivered to Matrix by a background worker that retries until bridgev2 reports success. A Synapse outage or a bridge restart no longer loses texts. See [ADR-0018](https://github.com/lhns/matrix-sip-bridge/blob/main/docs/adr/0018-inbound-texts-are-persisted-before-the-sip-answer.md).
@@ -84,7 +88,8 @@ First tagged release of the Matrix <-> SIP bridge.
 - A space cannot be renamed by a user at the default power level.
 - An inbound SMS cannot tell two DIDs apart on a trunk that does not echo the bridge's Contact; it falls back to that host's default line and says so in the log.
 
-[Unreleased]: https://github.com/lhns/matrix-sip-bridge/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/lhns/matrix-sip-bridge/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/lhns/matrix-sip-bridge/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lhns/matrix-sip-bridge/compare/v0.2.3...v0.3.0
 [0.2.3]: https://github.com/lhns/matrix-sip-bridge/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/lhns/matrix-sip-bridge/compare/v0.2.1...v0.2.2

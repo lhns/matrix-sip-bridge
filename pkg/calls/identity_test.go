@@ -48,6 +48,20 @@ func TestLiveKitIdentity(t *testing.T) {
 	}
 }
 
+// Room name lk-jwt-service 0.10.0 gave the Element user on a real call.
+func TestLiveKitRoomNameMatchesLkJwtService(t *testing.T) {
+	const room = "!_GZCdlsvkuyWIadO1esfq_kzQq4LOadshW_ineynNKQ"
+	const want = "OlbwUP5ACWmoxjRod4M5rRCbjcNsdnRBSMgGQlzhTX8"
+	for _, slot := range []string{SlotRoom, SlotRoomStable} {
+		if got := LiveKitRoomName(room, slot); got != want {
+			t.Errorf("LiveKitRoomName(%q) = %q, want %q", slot, got, want)
+		}
+	}
+	if got := hashIdentifiers(room, SlotRoom); got == want {
+		t.Errorf("raw m.call#ROOM hash equals the stable room %q", got)
+	}
+}
+
 func TestHashFormat(t *testing.T) {
 	got := LiveKitRoomName("!room:example.com", SlotRoom)
 	if strings.Contains(got, "=") {

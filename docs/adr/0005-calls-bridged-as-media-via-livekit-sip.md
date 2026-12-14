@@ -38,8 +38,10 @@ how that replaced AMI.
 Two derived facts are load-bearing:
 
 - The LiveKit room name is
-  `unpadded_base64(sha256(compact_json([roomID, "m.call#ROOM"])))`, compact JSON,
-  standard base64 alphabet, no padding. lk-jwt-service computes this; the bridge
+  `unpadded_base64(sha256(compact_json([roomID, "m.call#room"])))`, compact JSON,
+  standard base64 alphabet, no padding. The slot is the stable `m.call#room`
+  (lk-jwt-service 0.10+; 0.9 used `m.call#ROOM`); the membership state key keeps
+  `m.call#ROOM`. lk-jwt-service computes this; the bridge
   must produce the identical string or it joins an empty room of its own. Golden
   vectors from the MSC4195 appendix are in `pkg/calls/identity_test.go`.
 - The LiveKit room does not exist until something creates it. A MatrixRTC

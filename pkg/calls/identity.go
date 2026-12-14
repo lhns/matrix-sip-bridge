@@ -13,7 +13,13 @@ import (
 
 // SlotRoom is the MatrixRTC slot identifier for a room-scoped call, which is
 // what Element Call's native call button starts.
+//
+// Used in the membership state key only; the LiveKit room hashes SlotRoomStable.
 const SlotRoom = "m.call#ROOM"
+
+// SlotRoomStable is the stable spelling of SlotRoom, which lk-jwt-service 0.10+
+// hashes the LiveKit room from.
+const SlotRoomStable = "m.call#room"
 
 // hashIdentifiers implements the MSC4195 hash derivation: unpadded standard
 // base64 of the SHA-256 of the compact JSON array of the inputs.
@@ -44,7 +50,12 @@ func marshalStrings(parts []string) []byte {
 // LiveKitRoomName returns the LiveKit room that backs a MatrixRTC session in
 // the given Matrix room. The bridge must compute the same value as
 // lk-jwt-service, or livekit-sip joins an empty room of its own.
+//
+// SlotRoom is mapped to SlotRoomStable first, as lk-jwt-service does.
 func LiveKitRoomName(matrixRoomID, slot string) string {
+	if slot == SlotRoom {
+		slot = SlotRoomStable
+	}
 	return hashIdentifiers(matrixRoomID, slot)
 }
 
